@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
+<meta name="robots" content="noindex"/>
+<title>V-KING · Питання покупця</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>/*<![CDATA[*/
+:root{
+  --bg:var(--tg-theme-secondary-bg-color,#0f1724);
+  --card:var(--tg-theme-section-bg-color,var(--tg-theme-bg-color,#18222f));
+  --text:var(--tg-theme-text-color,#eef3fb);
+  --hint:var(--tg-theme-hint-color,#8796ab);
+  --link:var(--tg-theme-link-color,#5ea8ff);
+  --accent:var(--tg-theme-button-color,#2ea6ff);
+  --accent-t:var(--tg-theme-button-text-color,#fff);
+  --sep:color-mix(in srgb,var(--hint) 22%,transparent);
+  --green:#2fbf71;--orange:#f39c3c;--yellow:#f5c542;--red:#ef5350;--rz:#00a046;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}
+body{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:8px;margin:2px 2px 10px}
+.badge{background:var(--rz);color:#fff;font-weight:800;font-size:11px;letter-spacing:.6px;padding:4px 9px;border-radius:99px}
+.head{flex:1;font-weight:600;color:var(--hint);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{font-size:12px;color:var(--hint)}
+.prod{display:flex;gap:12px;align-items:center}
+.ph{width:92px;height:92px;border-radius:14px;flex:none;background:var(--sep) center/cover no-repeat}
+.pt{font-weight:700;font-size:16px;line-height:1.25;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.price{background:var(--orange);color:#1b1206}
+.avail{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.plink{display:inline-block;margin-top:8px;color:var(--link);font-size:13px;font-weight:600;cursor:pointer}
+/* статус */
+.steps{display:flex;gap:6px}
+.st{flex:1;text-align:center}
+.bar{height:6px;border-radius:99px;background:var(--sep);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0;width:0;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.st.done .bar i{width:100%;background:var(--green)}
+.st.active .bar i{width:100%;background:linear-gradient(90deg,var(--orange),var(--yellow));animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.lbl{font-size:11px;font-weight:700;color:var(--hint);margin-top:6px}
+.st.done .lbl{color:var(--green)}.st.active .lbl{color:var(--orange)}
+.stline{margin-top:10px;font-size:13px;color:var(--hint);text-align:center}
+/* чат */
+.sect{font-size:12px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.5px;margin:2px 2px 10px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5b8cff,#8a5bff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.nm{font-weight:700}.sub{font-size:12px;color:var(--hint)}
+.msgs{display:flex;flex-direction:column;gap:6px}
+.b{max-width:86%;padding:8px 11px;border-radius:16px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word}
+.b small{display:block;font-size:11px;color:var(--hint);margin-top:3px;text-align:right}
+.in{align-self:flex-start;background:color-mix(in srgb,var(--text) 9%,transparent);border-bottom-left-radius:5px}
+.in.last{background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
+.out{align-self:flex-end;background:color-mix(in srgb,var(--green) 14%,transparent);border-bottom-right-radius:5px}
+.sys{align-self:center;font-size:12px;color:var(--hint);background:none}
+.botl{align-self:flex-end;font-size:11px;font-weight:700;color:var(--hint);margin-top:4px}
+.need{display:flex;gap:8px;background:color-mix(in srgb,var(--orange) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--orange) 45%,transparent);border-radius:14px;padding:10px 12px;font-size:14px}
+.need b{color:var(--orange)}
+.okbox{background:color-mix(in srgb,var(--green) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--green) 45%,transparent);border-radius:14px;padding:10px 12px;font-size:14px}
+.okbox b{color:var(--green)}
+.qbox{background:color-mix(in srgb,var(--yellow) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--yellow) 50%,transparent);border-radius:14px;padding:10px 12px;font-size:14px}
+.qbox b{color:#d9a400}
+.errbox{background:color-mix(in srgb,var(--red) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.quote{margin-top:6px;padding-left:10px;border-left:3px solid currentColor;white-space:pre-wrap;color:var(--text)}
+/* відповідь */
+.sug{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.sg{border:1.5px solid var(--sep);background:none;color:var(--text);text-align:left;font:inherit;font-size:14px;padding:9px 12px;border-radius:14px;cursor:pointer;transition:transform .12s,border-color .2s}
+.sg:active{transform:scale(.98)}.sg.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+textarea{width:100%;min-height:96px;resize:none;border:1.5px solid var(--sep);border-radius:14px;background:color-mix(in srgb,var(--text) 4%,transparent);color:var(--text);font:inherit;font-size:15px;padding:10px 12px;outline:none;transition:border-color .2s}
+textarea:focus{border-color:var(--accent)}
+.cnt{text-align:right;font-size:11px;color:var(--hint);margin-top:4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.main{background:var(--accent);color:var(--accent-t)}
+.btn.ghost{background:none;color:var(--red)}
+.btn.soft{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
+.note{font-size:12px;color:var(--hint);text-align:center;margin-top:8px}
+.skel{height:120px;border-radius:18px;background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--card) 70%,var(--hint)),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:#1d2a3a;color:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;transition:.3s;z-index:9;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.empty{text-align:center;color:var(--hint);padding:40px 10px}
+/*]]>*/</style>
+</head>
+<body>
+<div id="app"><div class="skel"></div><div class="skel" style="height:60px"></div><div class="skel" style="height:200px"></div></div>
+<div class="toast" id="toast"></div>
+<script>//<![CDATA[
+const API='https://tphcukxhfdmslqhyradz.supabase.co/functions/v1/vk-tg';
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('secondary_bg_color');tg.setBackgroundColor('secondary_bg_color')}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const hap=t=>{try{tg.HapticFeedback.notificationOccurred(t)}catch(e){}};
+const tap=()=>{try{tg.HapticFeedback.selectionChanged()}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+const sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||new URLSearchParams(location.search).get('id')||'';
+const ID=+(String(sp).replace(/\D/g,''));
+let C=null, sending=false;
+async function call(api,body){
+  const r=await fetch(API+'?api='+api+(body?'':'&id='+ID),{method:body?'POST':'GET',headers:{'x-tg-init':tg?tg.initData:'','content-type':'application/json'},body:body?JSON.stringify({id:ID,...body}):undefined});
+  const j=await r.json().catch(()=>({error:'net'})); if(!r.ok) throw new Error(j.error||r.status); return j;
+}
+function ini(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?'}
+function stepsHtml(s){
+  const idx={wait:1,failed:1,queued:2,done:3,closed:3}[s]??1;
+  const L=['Нове','Чекає менеджера','У черзі','Надіслано'];
+  if(s==='closed')L[3]='Закрито';
+  return '<div class="steps">'+L.map((t,i)=>{const c=i<idx||(i===idx&&(s==='done'||s==='closed'))?'done':(i===idx?'active':'');return `<div class="st ${c}"><div class="bar"><i></i></div><div class="lbl">${c==='done'?'✓ ':''}${t}</div></div>`}).join('')+'</div>';
+}
+function render(){
+  const d=C.d||{}; const s=C.status; const test=C.ref_type==='test';
+  const hist=(C.history&&C.history.length)?C.history:[{from:'покупець',text:d.question,at:d.time}];
+  let lastIn=-1; hist.forEach((m,i)=>{if(m.from==='покупець')lastIn=i});
+  const msgs=hist.map((m,i)=>m.from==='система'?`<div class="b sys">${esc(m.text)}</div>`:`<div class="b ${m.from==='покупець'?'in':'out'} ${i===lastIn?'last':''}">${esc(m.text)}${m.at?`<small>${esc((a=>a.slice(8,10)+'.'+a.slice(5,7)+' '+a.slice(11,16))(String(m.at)))}</small>`:''}</div>`).join('');
+  const sug=(C.suggest||[]).map((t,i)=>`<button class="sg" data-i="${i}">💬 ${esc(t)}</button>`).join('');
+  let action='';
+  if(s==='wait'||s==='failed'){
+    action=`<div class="card"><div class="sect">Ваша відповідь покупцю</div>${s==='failed'?`<div class="errbox">🔴 <b>Минулого разу не вдалося надіслати:</b> ${esc(C.error)}</div>`:''}
+      ${sug?`<div class="sug">${sug}</div>`:''}
+      <textarea id="ta" maxlength="2000" placeholder="Напишіть відповідь… Вона піде покупцю дослівно"></textarea><div class="cnt" id="cnt">0 / 2000</div>
+      ${tg&&tg.MainButton?'':'<button class="btn main" id="send">Надіслати покупцю</button>'}
+      <button class="btn ghost" id="close">Закрити без відповіді</button>
+      <div class="note">${test?'Це тестова картка — покупцю нічого не піде':'Відповідь піде в чат Rozetka орієнтовно о '+esc(C.eta)}</div></div>`;
+  } else if(s==='queued'){
+    action=`<div class="card"><div class="qbox">🕐 <b>Відповідь у черзі</b> · піде покупцю орієнтовно о ${esc(C.eta)}<div class="quote">${esc(C.answer)}</div><div class="sub" style="margin-top:6px">${esc(C.answer_by||'')}</div></div><button class="btn soft" id="cancel">↩️ Скасувати й переписати</button></div>`;
+  } else if(s==='done'){
+    action=`<div class="card"><div class="okbox">✓ <b>${test?'Тест пройдено':'Відповідь надіслано покупцю'}</b>${C.delivered_at?' · '+new Date(C.delivered_at).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}):''}<div class="quote">${esc(C.answer)}</div><div class="sub" style="margin-top:6px">${esc(C.answer_by||'')}</div></div></div>`;
+  } else if(s==='closed'){
+    action=`<div class="card"><div class="okbox" style="filter:grayscale(1)">⚪ <b>Закрито без відповіді</b> ${esc(C.answer_by||'')}</div></div>`;
+  }
+  const stl={wait:'Покупець чекає на відповідь',failed:'Не вдалося надіслати — спробуйте ще раз',queued:'Відповідь прийнята, бот відправить її з найближчим запуском',done:'Питання закрите',closed:'Питання закрите без відповіді'}[s]||'';
+  $('#app').innerHTML=`
+  <div class="top"><span class="badge">ROZETKA</span><span class="head">${esc(d.head||'Питання покупця')}${test?' · ТЕСТ':''}</span><span class="time">${esc(d.time||'')}</span></div>
+  <div class="card"><div class="prod"><div class="ph" style="${C.photoUrl?`background-image:url('${esc(C.photoUrl)}')`:''}"></div>
+    <div style="min-width:0"><div class="pt">${esc(d.title||'Товар')}</div><div class="chips">${d.price?`<span class="chip price">${esc(d.price)} ₴</span>`:''}${d.avail?`<span class="chip avail">${esc(d.avail)}</span>`:''}</div>
+    ${C.productUrl?'<span class="plink" id="plink">Відкрити товар ›</span>':''}</div></div></div>
+  <div class="card">${stepsHtml(s)}<div class="stline">${stl}</div></div>
+  <div class="card"><div class="who"><div class="av">${esc(ini(d.buyer))}</div><div><div class="nm">${esc(d.buyer||'Покупець')}</div><div class="sub">покупець${C.chatUrl?' · <span class="plink" id="clink" style="margin:0">чат у Rozetka ›</span>':''}</div></div></div>
+    <div class="msgs">${msgs}${d.bot?`<div class="botl">🤖 Бот відповів</div><div class="b out">${esc(d.bot)}</div>`:''}</div></div>
+  ${(s==='wait'||s==='failed')&&d.reason?`<div class="card"><div class="need">⚡<div><b>Потрібен менеджер.</b> ${esc(d.reason)}</div></div></div>`:''}
+  ${action}`;
+  bind();
+}
+function bind(){
+  const open=u=>{try{tg.openLink(u)}catch(e){window.open(u)}};
+  $('#plink')&&($('#plink').onclick=()=>open(C.productUrl));
+  $('#clink')&&($('#clink').onclick=()=>open(C.chatUrl));
+  const ta=$('#ta');
+  if(tg&&tg.MainButton){ if(ta){tg.MainButton.setParams({text:'Надіслати покупцю',is_visible:true,is_active:false});tg.MainButton.offClick(send);tg.MainButton.onClick(send)} else tg.MainButton.hide(); }
+  if(ta){
+    const upd=()=>{$('#cnt').textContent=ta.value.length+' / 2000'; if(tg&&tg.MainButton){ta.value.trim()?tg.MainButton.enable():tg.MainButton.disable()}};
+    ta.oninput=upd;
+    document.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{tap();document.querySelectorAll('.sg').forEach(x=>x.classList.remove('on'));b.classList.add('on');ta.value=C.suggest[+b.dataset.i];upd();ta.focus()});
+    $('#send')&&($('#send').onclick=send);
+  }
+  $('#close')&&($('#close').onclick=()=>{const go=async()=>{try{const j=await call('app_close',{});C=j.card;hap('success');toast('Закрито');render()}catch(e){hap('error');toast('Помилка: '+e.message)}};
+    if(tg&&tg.showConfirm)tg.showConfirm('Закрити питання без відповіді покупцю?',ok=>ok&&go());else if(confirm('Закрити без відповіді?'))go();});
+  $('#cancel')&&($('#cancel').onclick=async()=>{try{const prev=C.answer;const j=await call('app_cancel',{});C=j.card;render();if($('#ta')){$('#ta').value=prev||'';$('#ta').oninput()}toast('Скасовано — можна переписати')}catch(e){toast('Помилка: '+e.message)}});
+}
+async function send(){
+  const ta=$('#ta'); const t=(ta&&ta.value||'').trim(); if(!t||sending)return; sending=true;
+  try{ if(tg&&tg.MainButton)tg.MainButton.showProgress(); const j=await call('app_answer',{text:t}); if(!j.ok)throw new Error(j.error); C=j.card; hap('success'); render(); toast(C.status==='done'?'✅ Тест пройдено':'🕐 Відповідь у черзі'); setTimeout(()=>{try{tg.close()}catch(e){}},1800); }
+  catch(e){ hap('error'); toast('Не вдалося: '+e.message); }
+  finally{ sending=false; try{tg.MainButton.hideProgress()}catch(e){} }
+}
+(async()=>{
+  if(!ID){$('#app').innerHTML='<div class="empty">Відкрийте картку кнопкою «⚡ Відкрити картку» в групі менеджерів.</div>';return}
+  try{ C=await call('app_card'); render(); }
+  catch(e){ $('#app').innerHTML=`<div class="empty">${e.message==='auth'?'Немає доступу. Картки бачать лише учасники групи менеджерів V-KING.':'Не вдалося завантажити картку ('+esc(e.message)+').'}</div>`; }
+})();
+//]]></script>
+</body>
+</html>

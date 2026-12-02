@@ -91,7 +91,7 @@ textarea:focus{border-color:var(--accent)}
 <div class="toast" id="toast"></div>
 <script>//<![CDATA[
 const API='https://tphcukxhfdmslqhyradz.supabase.co/functions/v1/vk-tg';
-const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('secondary_bg_color');tg.setBackgroundColor('secondary_bg_color')}catch(e){}}
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();try{tg.setHeaderColor('secondary_bg_color');tg.setBackgroundColor('secondary_bg_color')}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const hap=t=>{try{tg.HapticFeedback.notificationOccurred(t)}catch(e){}};

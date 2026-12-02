@@ -136,11 +136,11 @@ function render(){
   const stl={wait:(C.waitFor==='warehouse'?'Чекає відповіді від складу 📦':'Чекає відповіді від менеджера'),failed:'Не вдалося надіслати — спробуйте ще раз',queued:'Відповідь прийнята, бот відправить її з найближчим запуском',done:'Питання закрите',closed:'Питання закрите без відповіді'}[s]||'';
   $('#app').innerHTML=`
   <div class="top"><span class="badge">ROZETKA</span><span class="head">${esc(d.head||'Питання покупця')}${test?' · ТЕСТ':''}</span><span class="time">${esc(d.time||'')}</span></div>
-  <div class="card"><div class="prod"><div class="ph" style="${C.photoUrl?`background-image:url('${esc(C.photoUrl)}')`:''}"></div>
+  <div class="card"><div class="prod"><div class="ph" id="ph" style="${C.photoUrl?`background-image:url('${esc(C.photoUrl)}')`:''}"></div>
     <div style="min-width:0"><div class="pt">${esc(d.title||'Товар')}</div><div class="chips">${d.price?`<span class="chip price">${esc(d.price)} ₴</span>`:''}${d.avail?`<span class="chip avail">${esc(d.avail)}</span>`:''}</div>
-    ${C.productUrl?'<span class="plink" id="plink">Відкрити товар ›</span>':''}</div></div></div>
+    ${C.productUrl?'<span class="plink" id="plink">🛒 Сторінка товару на Rozetka ›</span>':''}</div></div></div>
   <div class="card">${stepsHtml(s)}<div class="stline">${stl}</div></div>
-  <div class="card"><div class="who"><div class="av">${esc(ini(d.buyer))}</div><div><div class="nm">${esc(d.buyer||'Покупець')}</div><div class="sub">покупець${C.chatUrl?' · <span class="plink" id="clink" style="margin:0">чат у Rozetka ›</span>':''}</div></div></div>
+  <div class="card"><div class="who"><div class="av">${esc(ini(d.buyer))}</div><div><div class="nm">${esc(d.buyer||'Покупець')}</div><div class="sub">покупець${C.mgr?' · клієнт менеджера '+esc(C.mgr):''}${C.chatUrl?' · <span class="plink" id="clink" style="margin:0">чат у Rozetka ›</span>':''}</div></div></div>
     <div class="msgs">${msgs}${d.bot?`<div class="botl">🤖 Бот відповів</div><div class="b out">${esc(d.bot)}</div>`:''}</div></div>
   ${(s==='wait'||s==='failed')&&d.reason?`<div class="card"><div class="need">⚡<div><b>${C.waitFor==='warehouse'?'Потрібна відповідь складу.':'Потрібен менеджер.'}</b> ${esc(d.reason)}</div></div></div>`:''}
   ${action}`;
@@ -150,6 +150,7 @@ function bind(){
   const open=u=>{try{tg.openLink(u)}catch(e){window.open(u)}};
   $('#plink')&&($('#plink').onclick=()=>open(C.productUrl));
   $('#clink')&&($('#clink').onclick=()=>open(C.chatUrl));
+  $('#ph')&&C.productUrl&&($('#ph').onclick=()=>open(C.productUrl));
   const ta=$('#ta');
   if(tg&&tg.MainButton){ if(ta){tg.MainButton.setParams({text:'Надіслати покупцю',is_visible:true,is_active:false});tg.MainButton.offClick(send);tg.MainButton.onClick(send)} else tg.MainButton.hide(); }
   if(ta){

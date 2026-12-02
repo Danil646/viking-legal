@@ -141,7 +141,7 @@ function render(){
     ${C.productUrl?'<span class="plink" id="plink">🛒 Сторінка товару на Rozetka ›</span>':''}</div></div></div>
   <div class="card">${stepsHtml(s)}<div class="stline">${stl}</div></div>
   <div class="card"><div class="who"><div class="av">${esc(ini(d.buyer))}</div><div><div class="nm">${esc(d.buyer||'Покупець')}</div><div class="sub">покупець${C.mgr?' · клієнт менеджера '+esc(C.mgr):''}${C.chatUrl?' · <span class="plink" id="clink" style="margin:0">чат у Rozetka ›</span>':''}</div></div></div>
-    <div class="msgs">${msgs}${d.bot?`<div class="botl">🤖 Бот відповів</div><div class="b out">${esc(d.bot)}</div>`:''}</div></div>
+    <div class="msgs">${msgs}${d.bot&&!hist.some(m=>String(m.text||'').trim()===String(d.bot).trim())?`<div class="botl">🤖 Бот відповів</div><div class="b out">${esc(d.bot)}</div>`:''}</div></div>
   ${(s==='wait'||s==='failed')&&d.reason?`<div class="card"><div class="need">⚡<div><b>${C.waitFor==='warehouse'?'Потрібна відповідь складу.':'Потрібен менеджер.'}</b> ${esc(d.reason)}</div></div></div>`:''}
   ${action}`;
   bind();

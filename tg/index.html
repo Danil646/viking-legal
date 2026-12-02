@@ -78,6 +78,7 @@ textarea:focus{border-color:var(--accent)}
 .btn.main{background:var(--accent);color:var(--accent-t)}
 .btn.ghost{background:none;color:var(--red)}
 .btn.soft{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
+.sw{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--text) 5%,transparent);margin-bottom:12px;cursor:pointer}.sw .t{flex:1}.sw .t b{display:block;font-size:14.5px}.sw .t span{font-size:12px;color:var(--hint)}.tg{position:relative;width:50px;height:30px;flex:none;border-radius:99px;background:var(--sep);transition:background .25s}.tg:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s}.sw.on .tg{background:var(--orange)}.sw.on .tg:after{transform:translateX(20px)}
 .note{font-size:12px;color:var(--hint);text-align:center;margin-top:8px}
 .skel{height:120px;border-radius:18px;background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--card) 70%,var(--hint)),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}
 @keyframes sk{to{background-position:-200% 0}}
@@ -108,7 +109,7 @@ function ini(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]
 function stepsHtml(s){
   const idx={wait:1,failed:1,queued:2,done:3,closed:3}[s]??1;
   const L=['Нове','Чекає менеджера','У черзі','Надіслано'];
-  if(s==='closed')L[3]='Закрито';
+  if(s==='closed')L[3]='Закрито'; if(C&&C.waitFor==='warehouse')L[1]='Чекає складу';
   return '<div class="steps">'+L.map((t,i)=>{const c=i<idx||(i===idx&&(s==='done'||s==='closed'))?'done':(i===idx?'active':'');return `<div class="st ${c}"><div class="bar"><i></i></div><div class="lbl">${c==='done'?'✓ ':''}${t}</div></div>`}).join('')+'</div>';
 }
 function render(){
@@ -119,7 +120,7 @@ function render(){
   const sug=(C.suggest||[]).map((t,i)=>`<button class="sg" data-i="${i}">💬 ${esc(t)}</button>`).join('');
   let action='';
   if(s==='wait'||s==='failed'){
-    action=`<div class="card"><div class="sect">Ваша відповідь покупцю</div>${s==='failed'?`<div class="errbox">🔴 <b>Минулого разу не вдалося надіслати:</b> ${esc(C.error)}</div>`:''}
+    action=`<div class="card"><div class="sect">Ваша відповідь покупцю</div>${test||true?`<div class="sw ${C.waitFor==='warehouse'?'on':''}" id="wh"><div class="t"><b>📦 Передати питання на склад</b><span>${C.waitFor==='warehouse'?'Картка чекає відповіді від складу':'Не знаєте відповіді? Увімкніть — картка чекатиме відповіді від складу'}</span></div><div class="tg"></div></div>`:''}${s==='failed'?`<div class="errbox">🔴 <b>Минулого разу не вдалося надіслати:</b> ${esc(C.error)}</div>`:''}
       ${sug?`<div class="sug">${sug}</div>`:''}
       <textarea id="ta" maxlength="2000" placeholder="Напишіть відповідь… Вона піде покупцю дослівно"></textarea><div class="cnt" id="cnt">0 / 2000</div>
       ${tg&&tg.MainButton?'':'<button class="btn main" id="send">Надіслати покупцю</button>'}
@@ -132,7 +133,7 @@ function render(){
   } else if(s==='closed'){
     action=`<div class="card"><div class="okbox" style="filter:grayscale(1)">⚪ <b>Закрито без відповіді</b> ${esc(C.answer_by||'')}</div></div>`;
   }
-  const stl={wait:'Покупець чекає на відповідь',failed:'Не вдалося надіслати — спробуйте ще раз',queued:'Відповідь прийнята, бот відправить її з найближчим запуском',done:'Питання закрите',closed:'Питання закрите без відповіді'}[s]||'';
+  const stl={wait:(C.waitFor==='warehouse'?'Чекає відповіді від складу 📦':'Чекає відповіді від менеджера'),failed:'Не вдалося надіслати — спробуйте ще раз',queued:'Відповідь прийнята, бот відправить її з найближчим запуском',done:'Питання закрите',closed:'Питання закрите без відповіді'}[s]||'';
   $('#app').innerHTML=`
   <div class="top"><span class="badge">ROZETKA</span><span class="head">${esc(d.head||'Питання покупця')}${test?' · ТЕСТ':''}</span><span class="time">${esc(d.time||'')}</span></div>
   <div class="card"><div class="prod"><div class="ph" style="${C.photoUrl?`background-image:url('${esc(C.photoUrl)}')`:''}"></div>
@@ -141,7 +142,7 @@ function render(){
   <div class="card">${stepsHtml(s)}<div class="stline">${stl}</div></div>
   <div class="card"><div class="who"><div class="av">${esc(ini(d.buyer))}</div><div><div class="nm">${esc(d.buyer||'Покупець')}</div><div class="sub">покупець${C.chatUrl?' · <span class="plink" id="clink" style="margin:0">чат у Rozetka ›</span>':''}</div></div></div>
     <div class="msgs">${msgs}${d.bot?`<div class="botl">🤖 Бот відповів</div><div class="b out">${esc(d.bot)}</div>`:''}</div></div>
-  ${(s==='wait'||s==='failed')&&d.reason?`<div class="card"><div class="need">⚡<div><b>Потрібен менеджер.</b> ${esc(d.reason)}</div></div></div>`:''}
+  ${(s==='wait'||s==='failed')&&d.reason?`<div class="card"><div class="need">⚡<div><b>${C.waitFor==='warehouse'?'Потрібна відповідь складу.':'Потрібен менеджер.'}</b> ${esc(d.reason)}</div></div></div>`:''}
   ${action}`;
   bind();
 }
@@ -157,6 +158,7 @@ function bind(){
     document.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{tap();document.querySelectorAll('.sg').forEach(x=>x.classList.remove('on'));b.classList.add('on');ta.value=C.suggest[+b.dataset.i];upd();ta.focus()});
     $('#send')&&($('#send').onclick=send);
   }
+  $('#wh')&&($('#wh').onclick=async()=>{const to=C.waitFor==='warehouse'?'manager':'warehouse';const ta=$('#ta');const keep=ta?ta.value:'';try{tap();const j=await call('app_route',{to});C=j.card;render();if($('#ta')){$('#ta').value=keep;$('#ta').oninput()}hap('success');toast(to==='warehouse'?'📦 Передано на склад':'↩️ Повернуто менеджеру')}catch(e){hap('error');toast('Помилка: '+e.message)}});
   $('#close')&&($('#close').onclick=()=>{const go=async()=>{try{const j=await call('app_close',{});C=j.card;hap('success');toast('Закрито');render()}catch(e){hap('error');toast('Помилка: '+e.message)}};
     if(tg&&tg.showConfirm)tg.showConfirm('Закрити питання без відповіді покупцю?',ok=>ok&&go());else if(confirm('Закрити без відповіді?'))go();});
   $('#cancel')&&($('#cancel').onclick=async()=>{try{const prev=C.answer;const j=await call('app_cancel',{});C=j.card;render();if($('#ta')){$('#ta').value=prev||'';$('#ta').oninput()}toast('Скасовано — можна переписати')}catch(e){toast('Помилка: '+e.message)}});

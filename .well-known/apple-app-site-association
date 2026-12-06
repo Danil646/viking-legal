@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "7PT7926CYX.vking.app",
+        "appIDs": ["7PT7926CYX.vking.app"],
+        "paths": ["/p/*", "/i/*"],
+        "components": [
+          { "/": "/p/*", "comment": "a product of the shop" },
+          { "/": "/i/*", "comment": "an invitation from a friend" }
+        ]
+      }
+    ]
+  }
+}

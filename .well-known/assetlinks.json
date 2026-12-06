@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vking.app",
+      "sha256_cert_fingerprints": ["A4:A5:B9:23:AE:0A:7C:2A:9F:B3:B2:A6:1F:91:C9:1F:0B:FE:A0:BB:1F:81:FE:F3:C9:9C:8A:03:2E:E9:B6:CA"]
+    }
+  }
+]

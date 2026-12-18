@@ -19,15 +19,15 @@ ol{padding-left:22px}li{margin:6px 0}</style></head>
 // the phone these links open in the app; here is what a phone without it sees. Anything else is a page that is not there.
 (function () {
   var SERVER = 'https://tphcukxhfdmslqhyradz.supabase.co', KEY = 'sb_publishable_pX7-S-2b2RE2Hgyvke_Gjg_Poasa-VV';
-  var STORE = 'https://apps.apple.com/ua/app/id6839369211', PHONE = '+380933334828', PHONE_LABEL = '+380 (93) 333-48-28';
+  var STORE = 'https://apps.apple.com/ua/app/id6839369211', PLAY = 'https://play.google.com/store/apps/details?id=vking.app', PHONE = '+380933334828', PHONE_LABEL = '+380 (93) 333-48-28';
   var en = /^en/i.test(navigator.language || '') && !/^uk/i.test(navigator.language || '');
   var L = en ? {
-    open: 'Open in the Viking Shop app', store: 'Download on the App Store', android: 'Android: the app is coming to Google Play soon. To order now, call or Viber',
+    open: 'Open in the Viking Shop app', store: 'Download on the App Store', play: 'Get it on Google Play', android: 'Or order by phone or Viber',
     gone: 'This product is not on sale right now.', more: 'Look at the others in the app', missing: 'There is no such page.', home: 'To the shop',
     invite: 'A friend invites you to Viking Shop', gift: 'With your friend’s code you both get a patch for free. The rules are in the app.',
     steps: ['Install the app.', 'Sign in and open Profile → “Invite a friend”.', 'Enter the code:'], copy: 'Copy the code', copied: 'Copied'
   } : {
-    open: 'Відкрити в застосунку Viking Shop', store: 'Завантажити в App Store', android: 'Android: застосунок незабаром у Google Play. Замовити зараз — дзвінок або Viber',
+    open: 'Відкрити в застосунку Viking Shop', store: 'Завантажити в App Store', play: 'Завантажити в Google Play', android: 'Або замовте дзвінком чи у Viber',
     gone: 'Цього товару зараз немає в продажу.', more: 'Подивитися інші в застосунку', missing: 'Такої сторінки немає.', home: 'До магазину',
     invite: 'Друг запрошує вас у Viking Shop', gift: 'За кодом друга ви обидва отримаєте шеврон безкоштовно. Умови — у застосунку.',
     steps: ['Встановіть застосунок.', 'Увійдіть і відкрийте Профіль → «Приведи друга».', 'Введіть код:'], copy: 'Скопіювати код', copied: 'Скопійовано'
@@ -36,7 +36,7 @@ ol{padding-left:22px}li{margin:6px 0}</style></head>
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var uah = function (k) { return Math.round(k / 100).toLocaleString('uk-UA').replace(/ |,/g, ' ') + ' ₴'; };
   var buttons = function (app) {
-    return '<a class="btn main" href="' + esc(app) + '">' + L.open + '</a><a class="btn ghost" href="' + STORE + '">' + L.store + '</a>' +
+    return '<a class="btn main" href="' + esc(app) + '">' + L.open + '</a><a class="btn ghost" href="' + STORE + '">' + L.store + '</a><a class="btn ghost" href="' + PLAY + '">' + L.play + '</a>' +
       '<p class="muted">' + L.android + ': <a href="tel:' + PHONE + '">' + PHONE_LABEL + '</a></p>';
   };
   var parts = location.pathname.split('/').filter(Boolean);
